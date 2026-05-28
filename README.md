@@ -41,7 +41,7 @@ Claude Code and Claude Cowork share the same plugin system.
 **CLI:**
 
 ```
-/plugin marketplace add [git repo name here]/[local AgenticMemoryExtensions dir here]
+/plugin marketplace add aliyun/alibabacloud-opensearch-memory
 /plugin install agentic-memory@agentic-memory-plugins
 ```
 
@@ -53,7 +53,7 @@ This installs the full plugin including the MCP server, lifecycle hooks (automat
 
 1. Git clone this repo and zip the directory:
 ```
-git clone [git repo name here] && zip -r AgenticMemoryExtensions.zip AgenticMemoryExtensions
+git clone aliyun/alibabacloud-opensearch-memory && zip -r alibabacloud-opensearch-memory.zip alibabacloud-opensearch-memory
 ```
 2. Then, in QoderWork, install via Expert Kits -> Install Kit in the top-right corner
 3. Since QoderWork doesn't support env vars in `url`, you should manually replace `${AGENTIC_MEMORY_BASE_URL}` and `${AGENTIC_MEMORY_API_KEY}` in `~/.qoderwork/plugins-custom/agentic-memory/.mcp.json` with real values.
@@ -81,7 +81,7 @@ Export `AGENTIC_MEMORY_API_KEY` and `AGENTIC_MEMORY_BASE_URL` in your shell and 
 Clone the repo and register the bundled marketplace with one CLI call:
 
 ```bash
-git clone [git repo name here]/[local AgenticMemoryExtensions dir here] ~/codex-plugins/agentic-memory-source
+git clone https://github.com/aliyun/alibabacloud-opensearch-memory.git
 codex plugin marketplace add ~/codex-plugins/agentic-memory-source
 ```
 
