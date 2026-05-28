@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "agentic-memory-opensearch": {
+    "agentic-memory": {
       "type": "http",
       "url": "${AGENTIC_MEMORY_BASE_URL}/v1/agentic-memory/mcp",
       "headers": {
