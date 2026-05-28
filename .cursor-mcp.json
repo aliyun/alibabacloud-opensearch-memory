@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "agentic-memory": {
+      "url": "${env:AGENTIC_MEMORY_BASE_URL}/v1/agentic-memory/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:AGENTIC_MEMORY_API_KEY}"
+      }
+    }
+  }
+}

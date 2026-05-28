@@ -1,0 +1,30 @@
+{
+  "name": "agentic-memory",
+  "version": "0.1.1",
+  "description": "Agentic Memory memory layer for AI applications. Add persistent memory, personalization, and semantic search to Codex workflows using the Agentic Memory Platform MCP server.",
+  "author": {
+    "name": "Agentic Memory",
+    "email": "support@agentic-memory.ai"
+  },
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "mcpServers": "./.codex-mcp.json",
+  "interface": {
+    "displayName": "Agentic Memory",
+    "shortDescription": "Persistent memory layer for AI coding workflows",
+    "longDescription": "Agentic Memory adds long-term memory to Codex. Store decisions, user preferences, project context, and session state across conversations. Memories are automatically retrieved via semantic search so Codex always has the right context.",
+    "developerName": "Agentic Memory",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Search my memories for recent project decisions",
+      "Remember that I prefer TypeScript over JavaScript",
+      "What do you know about my coding preferences?"
+    ],
+    "brandColor": "#FBBF24",
+    "logo": "./logo.svg"
+  }
+}

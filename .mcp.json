@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "agentic-memory-opensearch": {
+      "type": "http",
+      "url": "${AGENTIC_MEMORY_BASE_URL}/v1/agentic-memory/mcp",
+      "headers": {
+        "Accept": "application/json, text/event-stream",
+        "Authorization": "Bearer ${AGENTIC_MEMORY_API_KEY}"
+      }
+    }
+  }
+}

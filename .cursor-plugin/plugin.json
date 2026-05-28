@@ -1,0 +1,14 @@
+{
+  "name": "agentic-memory",
+  "version": "0.1.1",
+  "description": "Agentic Memory memory layer for AI applications. Add persistent memory, personalization, and semantic search using the Agentic Memory Platform MCP server.",
+  "author": {
+    "name": "Agentic Memory"
+  },
+  "logo": "logo.svg",
+  "license": "Apache-2.0",
+  "keywords": ["agentic-memory", "memory", "mcp", "personalization", "semantic-search"],
+  "skills": "./skills/",
+  "hooks": "./hooks/cursor-hooks.json",
+  "mcpServers": ".cursor-mcp.json"
+}

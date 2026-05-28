@@ -1,0 +1,11 @@
+{
+  "name": "agentic-memory",
+  "version": "0.1.2",
+  "description": "Agentic Memory memory layer for AI applications. Add persistent memory, personalization, and semantic search to Claude workflows using the Agentic Memory Platform MCP server.",
+  "author": {
+    "name": "Agentic Memory",
+    "email": "support@agentic-memory.ai"
+  },
+  "license": "Apache-2.0",
+  "keywords": ["memory", "personalization", "mcp", "semantic-search"]
+}

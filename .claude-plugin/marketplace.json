@@ -1,0 +1,18 @@
+{
+  "name": "agentic-memory-plugins",
+  "owner": {
+    "name": "Agentic Memory",
+    "email": "support@agentic-memory.ai"
+  },
+  "metadata": {
+    "description": "Official Agentic Memory plugins for Claude"
+  },
+  "plugins": [
+    {
+      "name": "agentic-memory",
+      "source": "./",
+      "description": "Agentic Memory memory layer for AI applications. Add persistent memory, personalization, and semantic search to Claude workflows.",
+      "version": "0.1.2"
+    }
+  ]
+}
