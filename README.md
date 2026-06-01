@@ -53,9 +53,9 @@ This installs the full plugin including the MCP server, lifecycle hooks (automat
 
 1. Git clone this repo and zip the directory:
 ```
-git clone aliyun/alibabacloud-opensearch-memory && zip -r alibabacloud-opensearch-memory.zip alibabacloud-opensearch-memory
+git clone https://github.com/aliyun/alibabacloud-opensearch-memory.git && zip -r alibabacloud-opensearch-memory.zip alibabacloud-opensearch-memory
 ```
-2. Then, in QoderWork, install via Expert Kits -> Install Kit in the top-right corner
+2. Then, in QoderWork, import `alibabacloud-opensearch-memory.zip` via Expert Kits -> Install Kit in the top-right corner
 3. Since QoderWork doesn't support env vars in `url`, you should manually replace `${AGENTIC_MEMORY_BASE_URL}` and `${AGENTIC_MEMORY_API_KEY}` in `~/.qoderwork/plugins-custom/agentic-memory/.mcp.json` with real values.
 4. Since QoderWork doesn't support hooks subdirs, you should manually add settings from `~/.qoderwork/plugins-custom/agentic-memory/hooks/hooks.json` to `~/.qoderwork/settings.json`. Remember to replace ${CLAUDE_PLUGIN_ROOT} with real prefix `~/.qoderwork/plugins-custom/agentic-memory`.
 5. Add execute permissions to all scripts: `chmod +x ~/.qoderwork/plugins-custom/agentic-memory/scripts/*` 
