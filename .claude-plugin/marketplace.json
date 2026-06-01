@@ -1,8 +1,7 @@
 {
   "name": "agentic-memory-plugins",
   "owner": {
-    "name": "Agentic Memory",
-    "email": "support@agentic-memory.ai"
+    "name": "Agentic Memory"
   },
   "metadata": {
     "description": "Official Agentic Memory plugins for Claude"

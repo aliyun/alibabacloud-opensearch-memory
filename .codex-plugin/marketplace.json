@@ -1,0 +1,20 @@
+{
+  "name": "agentic-memory-plugins",
+  "interface": {
+    "displayName": "Agentic Memory"
+  },
+  "plugins": [
+    {
+      "name": "agentic-memory",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
