@@ -41,8 +41,8 @@ Claude Code and Claude Cowork share the same plugin system.
 **CLI:**
 
 ```
-/plugin marketplace add aliyun/alibabacloud-opensearch-memory
-/plugin install agentic-memory@agentic-memory-plugins
+claude plugin marketplace add aliyun/alibabacloud-opensearch-memory
+claude plugin install agentic-memory@agentic-memory-plugins
 ```
 
 **Cowork desktop app:** Open the Cowork tab, click **Customize** in the sidebar, click **Browse plugins**, and install Agentic Memory.
@@ -81,7 +81,7 @@ Export `AGENTIC_MEMORY_API_KEY` and `AGENTIC_MEMORY_BASE_URL` in your shell and 
 Clone the repo and register the bundled marketplace with one CLI call:
 
 ```bash
-git clone https://github.com/aliyun/alibabacloud-opensearch-memory.git
+git clone https://github.com/aliyun/alibabacloud-opensearch-memory.git ~/codex-plugins/agentic-memory-source
 codex plugin marketplace add ~/codex-plugins/agentic-memory-source
 ```
 
@@ -152,11 +152,11 @@ After installing, confirm the MCP server is connected:
 
 ## What's included
 
-| Component | Claude Code / Cowork | Cursor (Manual) | Codex (Sideload) | Codex (Direct MCP) |
-|-----------|:--------------------:|:------------------------:|:----------------:|:------------------:|
-| MCP Server | Yes | Yes | Yes | Yes |
-| Lifecycle Hooks | Yes | No | Opt-in | No |
-| Memory Protocol Skill | No | No | Yes | No |
+| Component | Claude Code / Cowork | QoderWork | Cursor (Manual) | Codex (Sideload) | Codex (Direct MCP) |
+|-----------|:--------------------:|:---------:|:------------------------:|:----------------:|:------------------:|
+| MCP Server | Yes | Yes | Yes | Yes | Yes |
+| Lifecycle Hooks | Yes | Yes | No | Opt-in | No |
+| Memory Protocol Skill | No | Yes | No | Yes | No |
 
 - **MCP Server** — Connects to the Agentic Memory remote MCP server at `${AGENTIC_MEMORY_BASE_URL}/v1/agentic-memory/mcp`, providing tools to add, search, update, and delete memories. No local dependencies required.
 - **Lifecycle Hooks** — Automatic memory capture at key points. Claude Code and Cursor wire hooks up natively when the plugin is installed (session start, context compaction, task completion, session end). Codex hooks are opt-in via a one-time installer (`scripts/install_codex_hooks.py`) that writes entries into `~/.codex/hooks.json` for `SessionStart`, `UserPromptSubmit`, and `Stop`.
