@@ -81,11 +81,9 @@ Export `AGENTIC_MEMORY_API_KEY` and `AGENTIC_MEMORY_BASE_URL` in your shell and 
 Clone the repo and register the bundled marketplace with one CLI call:
 
 ```bash
-git clone https://github.com/aliyun/alibabacloud-opensearch-memory.git ~/codex-plugins/agentic-memory-source
-codex plugin marketplace add ~/codex-plugins/agentic-memory-source
+codex plugin marketplace add https://github.com/aliyun/alibabacloud-opensearch-memory.git
 ```
-
-This points Codex at the repo's `.agents/plugins/marketplace.json`, which references `agentic-memory-plugin/` as the local source. Restart Codex, run `/plugins`, and install **Agentic Memory** from the **Agentic Memory Plugins** marketplace.
+Restart Codex, run `/plugins`, and install **Agentic Memory** from the **Agentic Memory Plugins** marketplace.
 
 > **Don't combine with Option A.** The plugin manifest auto-registers `agentic-memory` as an MCP server via `agentic-memory-plugin/.codex-mcp.json` — adding a manual `[mcp_servers.agentic-memory]` block would duplicate the registration.
 
