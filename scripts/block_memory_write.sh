@@ -2,7 +2,7 @@
 # Hook: PreToolUse (matcher: Write|Edit)
 #
 # Blocks writes to MEMORY.md and auto-memory files, redirecting Claude
-# to use the agentic memory MCP add_memory tool instead.
+# to use the agentic memory MCP memory_add tool instead.
 #
 # Input:  JSON on stdin with tool_name, tool_input
 # Output: stderr message (exit 2 = block)
@@ -27,7 +27,7 @@ fi
 
 case "$FILE_PATH" in
   */MEMORY.md|*/.claude/memory/*)
-    echo "BLOCKED: Do not write to $FILE_PATH. Use the agentic memory MCP \`add_memory\` tool instead to persist memories. This project uses agentic memory for all memory storage." >&2
+    echo "BLOCKED: Do not write to $FILE_PATH. Use the agentic memory MCP \`memory_add\` tool instead to persist memories. This project uses agentic memory for all memory storage." >&2
     exit 2
     ;;
   *)

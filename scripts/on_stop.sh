@@ -26,7 +26,7 @@ if [ "$STOP_HOOK_ACTIVE" = "true" ]; then
 fi
 
 cat <<'EOF'
-Before finishing, check if there are important learnings from this interaction that should be persisted using the agentic memory `add_memory` tool:
+Before finishing, check if there are important learnings from this interaction that should be persisted using the agentic memory `memory_add` tool:
 
 1. Were any significant decisions made? -> Store with metadata `{"type": "decision"}`
 2. Were any new patterns or strategies discovered? -> Store with metadata `{"type": "task_learning"}`

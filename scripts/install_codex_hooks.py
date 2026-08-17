@@ -7,9 +7,9 @@ plugin. This installer reads the template at hooks/codex-hooks.json, rewrites
 the ${CODEX_PLUGIN_ROOT} placeholder to the absolute install path of this
 plugin, then merges the entries into ~/.codex/hooks.json.
 
-Re-running is idempotent: existing Agentic Memory entries (identified by the plugin
-directory name in the command string) are removed before fresh entries are
-added, so upgrades don't leave duplicates.
+Re-running is idempotent: existing Agentic Memory entries are identified by
+their hook script names and removed before fresh entries are added, so the
+installer works from both marketplace layouts and ordinary git clones.
 
 Usage:
   python3 install_codex_hooks.py            # install or update
@@ -37,9 +37,17 @@ CONFIG_FILE = CODEX_DIR / "config.toml"
 
 TEMPLATE_FILE = PLUGIN_ROOT / "hooks" / "codex-hooks.json"
 
-# Substring we look for when identifying entries this installer owns.
-# Matches the plugin directory name, which stays stable across install paths.
+# Retain the old directory marker so installations made by earlier versions
+# remain removable. Script names are the stable identity across marketplace
+# layouts, git clones, and plugin moves.
 OWNER_MARKER = "agentic-memory-plugin"
+OWNED_SCRIPT_NAMES = frozenset(
+    {
+        "on_session_start.sh",
+        "on_user_prompt.sh",
+        "on_stop_codex.sh",
+    }
+)
 
 
 def load_template() -> dict:
@@ -60,7 +68,13 @@ def load_existing() -> dict:
 
 def is_owned_entry(entry: dict) -> bool:
     for hook in entry.get("hooks", []):
-        if OWNER_MARKER in hook.get("command", ""):
+        command = hook.get("command", "")
+        if not isinstance(command, str):
+            continue
+        if OWNER_MARKER in command:
+            return True
+        normalized = command.replace("\\", "/").rstrip()
+        if any(normalized.endswith(f"/scripts/{name}") for name in OWNED_SCRIPT_NAMES):
             return True
     return False
 

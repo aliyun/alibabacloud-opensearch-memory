@@ -6,7 +6,7 @@
 #
 # Output: Text instructions injected into Claude's context.
 # Claude still has the full conversation and can write an accurate summary,
-# which it stores via add_memory(infer=False) so the platform preserves
+# which it stores via memory_add(infer=False) so the platform preserves
 # the structure verbatim instead of running a second extraction pass.
 
 set -euo pipefail
@@ -18,11 +18,11 @@ fi
 cat <<'EOF'
 ## CRITICAL: Pre-Compaction Session Summary
 
-Context compaction is about to happen. You are about to lose most of your conversation history. You MUST store a comprehensive session summary NOW using the agentic memory `add_memory` tool.
+Context compaction is about to happen. You are about to lose most of your conversation history. You MUST store a comprehensive session summary NOW using the agentic memory `memory_add` tool.
 
 ### Step 1: Store session summary
 
-Call `add_memory` with `infer=False` and a thorough summary covering ALL of the following.
+Call `memory_add` with `infer=False` and a thorough summary covering ALL of the following.
 
 `infer=False` is critical here: you've already done the extraction work yourself using full context. Without it, the platform runs a second LLM pass that loses your structure and pulls fragmented facts. With it, your summary is preserved verbatim.
 
@@ -52,7 +52,7 @@ the post-compaction agent continue without asking redundant questions]
 
 Tool call shape:
 ```
-add_memory(
+memory_add(
   messages=[{"role":"user","content":"<the summary above>"}],
   user_id="<the active user_id from the SessionStart bootstrap>",
   metadata={"type":"session_state","source":"pre-compaction"},

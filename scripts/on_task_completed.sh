@@ -19,7 +19,7 @@ TASK_SUBJECT=$(echo "$INPUT" | jq -r '.task_subject // "unknown task"' 2>/dev/nu
 cat <<EOF
 Task completed: "$TASK_SUBJECT"
 
-Extract key learnings from this completed task and store them using the agentic memory \`add_memory\` tool:
+Extract key learnings from this completed task and store them using the agentic memory \`memory_add\` tool:
 
 1. What strategy worked well? -> Store with metadata \`{"type": "task_learning"}\`
 2. Were there failed approaches before finding the solution? -> Store with metadata \`{"type": "anti_pattern"}\`

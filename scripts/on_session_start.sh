@@ -30,13 +30,13 @@ SOURCE=$(echo "$INPUT" | jq -r '.source // "startup"' 2>/dev/null || echo "start
 
 # Identity line is emitted before every bootstrap variant so the agent
 # uses the same user_id the hooks resolved. Without this, the agent's
-# search_memories/add_memory MCP calls may bind to a different bucket
+# memory_search/memory_add MCP calls may bind to a different bucket
 # than what the hooks write to.
 echo "## Agentic Memory Identity"
 echo ""
 echo "Active user_id: \`$AGENTIC_MEMORY_RESOLVED_USER_ID\`"
 echo ""
-echo "Always include \`{\"user_id\": \"$AGENTIC_MEMORY_RESOLVED_USER_ID\"}\` (wrapped in an \`AND\` clause) in every \`search_memories\` filter and as \`user_id\` on every \`add_memory\` call. This keeps memories under one bucket regardless of which machine you're on."
+echo "Always include \`{\"user_id\": \"$AGENTIC_MEMORY_RESOLVED_USER_ID\"}\` (wrapped in an \`AND\` clause) in every \`memory_search\` filter and as \`user_id\` on every \`memory_add\` call. For \`memory_get_all\`, use the flat filter \`{\"user_id\": \"$AGENTIC_MEMORY_RESOLVED_USER_ID\"}\` instead. This keeps memories under one bucket regardless of which machine you're on."
 echo ""
 
 if [ "$SOURCE" = "startup" ]; then
@@ -45,9 +45,9 @@ if [ "$SOURCE" = "startup" ]; then
 
 You have access to persistent memory via the agentic memory MCP tools. Before doing anything else:
 
-1. Call `search_memories` with a query related to the current project or user request to load relevant context.
+1. Call `memory_search` with a query related to the current project or user request to load relevant context.
 2. Review the returned memories to understand what has been learned in prior sessions.
-3. If appropriate, call `get_memories` to browse all stored memories for this user.
+3. If appropriate, call `memory_get_all` to browse stored memories for this user. Its `filters` argument is flat (`{"user_id":"..."}`), unlike `memory_search`.
 
 IMPORTANT: Do NOT skip this step. Always bootstrap context first.
 EOF
@@ -58,7 +58,7 @@ elif [ "$SOURCE" = "resume" ]; then
 
 This is a resumed session. Your prior context is already loaded. Before continuing:
 
-1. Call `search_memories` with a query related to the current task to refresh relevant memories.
+1. Call `memory_search` with a query related to the current task to refresh relevant memories.
 2. If significant time has passed, search for recent project-wide updates.
 
 Continue where you left off.
@@ -76,7 +76,7 @@ elif [ "$SOURCE" = "compact" ]; then
 Context was just compacted. The Claude Code-generated compact summary
 is being captured to agentic memory in the background as `metadata.type=compact_summary`.
 
-1. Call `search_memories` to reload context, layering up to three angles:
+1. Call `memory_search` to reload context, layering up to three angles:
    - `metadata.type=session_state` -- the rich pre-compaction summary you wrote
    - `metadata.type=compact_summary` -- the platform-generated condensed summary just now
    - `metadata.type=decision` / `anti_pattern` -- specific facts you stored during the session

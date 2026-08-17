@@ -54,16 +54,16 @@ improve your answer. The agent -- not this hook -- owns this decision.
 
 **Skip WHEN:**
 - the prompt is an acknowledgement or continuation
-- the user is *stating* new info -- that's a write trigger (\`add_memory\`), not a search
+- the user is *stating* new info -- that's a write trigger (\`memory_add\`), not a search
 - it's a pure syntax / factual question answerable from general knowledge
 - you already searched this scope earlier in the turn
 
 **If searching, do it well:**
-- Run **2-4 parallel** \`search_memories\` calls with different angles, not one
+- Run **2-4 parallel** \`memory_search\` calls with different angles, not one
   query that echoes the user's prompt.
 - Phrase queries as **nouns** ("auth module decisions"), not full sentences.
-- Filter shape: the root must be a logical operator (\`AND\` / \`OR\` / \`NOT\`)
-  with an array, and metadata uses a **nested** object (not dotted keys).
+- Filter shape: the root must be exactly \`AND\` with an array; \`OR\`, \`NOT\`,
+  and bare field objects are invalid. Metadata uses a **nested** object (not dotted keys).
   Combine \`user_id\` with one \`metadata.type\` clause per call:
   - \`{"AND": [{"user_id": "$USER_ID"}, {"metadata": {"type": "decision"}}]}\` -- design / architecture
   - \`{"AND": [{"user_id": "$USER_ID"}, {"metadata": {"type": "anti_pattern"}}]}\` -- debugging, error handling

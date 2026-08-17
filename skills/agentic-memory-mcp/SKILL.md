@@ -4,8 +4,8 @@ description: >
   Agentic Memory memory protocol for agents using the agentic memory MCP tools (Claude Code, Cursor,
   Codex, and any other MCP-aware runtime). Decide deliberately when memory context
   would help, run targeted searches with metadata filters when it would, and store
-  key learnings as work completes. Use the agentic memory MCP tools (add_memory,
-  search_memories, get_memories, etc.) for all memory operations.
+  key learnings as work completes. Use the agentic memory MCP tools (memory_add,
+  memory_search, memory_get_all, etc.) for all memory operations.
 ---
 
 # Agentic Memory MCP Memory Protocol
@@ -27,7 +27,7 @@ Decide whether persistent memory context would improve your response, then act a
 
 **Skip WHEN:**
 - the prompt is an acknowledgement or continuation ("ok", "thanks", "continue")
-- the user is *stating* new info — that's a write trigger (`add_memory`), not a search
+- the user is *stating* new info — that's a write trigger (`memory_add`), not a search
 - it's a pure syntax / factual question answerable from general knowledge
 - you already searched this scope earlier in the turn
 
@@ -35,19 +35,19 @@ Empty results are normal. Proceed without context — they don't mean the system
 
 ### How to search well
 
-When you do search, run **2–4 parallel** `search_memories` calls at different angles instead of one query echoing the user's prompt.
+When you do search, run **2–4 parallel** `memory_search` calls at different angles instead of one query echoing the user's prompt.
 
 **Query phrasing:**
 - Use **nouns**, not sentences. `"auth module decisions"` beats `"what did we decide about auth"`.
 - Strip conversational filler. *"remember when we picked Postgres?"* → search `"Postgres choice"`.
 - Use entity names, not pronouns. Resolve "that thing" from recent context first.
-- Don't search on meta-questions ("what was that?") — use recent context or `get_memories` ordered by `created_at`.
+- Don't search on meta-questions ("what was that?") — use recent context or page through `memory_get_all` when deterministic enumeration is needed.
 
 **Metadata filters** match the same `type` values written under "After completing significant work" below.
 
-Two rules from the v2 filter spec:
+Two rules from the filter spec:
 
-1. The root **must** be a logical operator (`AND` / `OR` / `NOT`) with an array. A bare `{"user_id": "..."}` won't work.
+1. The root **must be exactly** `AND` with an array. `OR`, `NOT`, and a bare `{"user_id": "..."}` won't work.
 2. Metadata uses a **nested** object, not a dotted key. `{"metadata": {"type": "decision"}}`, never `{"metadata.type": "decision"}`. Only top-level metadata keys are filterable.
 
 Combine `user_id` with one metadata clause per call:
@@ -70,25 +70,25 @@ User asks: *"Refactor the auth module to use JWT."*
 
 Don't:
 ```python
-search_memories(query="Refactor the auth module to use JWT")
+memory_search(query="Refactor the auth module to use JWT")
 # Hits whatever shares words. Misses prior decisions and preferences.
 ```
 
 Do (parallel — substitute the active `user_id` for `<your_user_id>`):
 ```python
-search_memories(query="auth module decisions",
-                filters={"AND": [{"user_id": "<your_user_id>"}, {"metadata": {"type": "decision"}}]})
-search_memories(query="JWT",
-                filters={"AND": [{"user_id": "<your_user_id>"}]})
-search_memories(query="auth refactor failures",
-                filters={"AND": [{"user_id": "<your_user_id>"}, {"metadata": {"type": "anti_pattern"}}]})
-search_memories(query="auth",
-                filters={"AND": [{"user_id": "<your_user_id>"}, {"metadata": {"type": "user_preference"}}]})
+memory_search(query="auth module decisions",
+              filters={"AND": [{"user_id": "<your_user_id>"}, {"metadata": {"type": "decision"}}]})
+memory_search(query="JWT",
+              filters={"AND": [{"user_id": "<your_user_id>"}]})
+memory_search(query="auth refactor failures",
+              filters={"AND": [{"user_id": "<your_user_id>"}, {"metadata": {"type": "anti_pattern"}}]})
+memory_search(query="auth",
+              filters={"AND": [{"user_id": "<your_user_id>"}, {"metadata": {"type": "user_preference"}}]})
 ```
 
 ## After completing significant work
 
-Extract key learnings and store them using the `add_memory` tool:
+Extract key learnings and store them using the `memory_add` tool:
 
 - **Decisions made** -> Include metadata `{"type": "decision"}`
 - **Strategies that worked** -> Include metadata `{"type": "task_learning"}`
@@ -115,12 +115,20 @@ Memories can be as detailed as needed -- include full context, reasoning, code s
 When you've done the extraction work yourself — pre-compaction summaries, decisions, anti-patterns, conventions you've explicitly identified — pass `infer=False` so the platform stores your text verbatim instead of running a second extraction pass over it.
 
 ```python
-add_memory(
+memory_add(
     messages=[{"role": "user", "content": "<your structured fact>"}],
     user_id="<active user_id>",
     metadata={"type": "decision"},
     infer=False,
 )
+```
+
+### Enumerate without semantic search
+
+Use `memory_get_all` when you need deterministic enumeration rather than relevance-ranked recall. Its filters are deliberately different from `memory_search`: pass a flat exact-match object, not an `AND` wrapper.
+
+```python
+memory_get_all(filters={"user_id": "<your_user_id>"}, page=1, page_size=100)
 ```
 
 Stick to one mode per distinct piece of content — don't mix `infer=True` (default) and `infer=False` for the same fact, you'll get duplicates. Default (`infer=True`) is right for raw conversational signal you want extracted; `infer=False` is right for pre-extracted structure.
